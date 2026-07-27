@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A0A0A"/>
+      <stop offset="100%" style="stop-color:#1A1008"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#g)"/>
+
+  <!-- Gold border -->
+  <rect x="40" y="40" width="1840" height="1000" fill="none" stroke="#C9A227" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Section label -->
+  <text x="960" y="380" font-family="Georgia,serif" font-size="14" fill="#C9A227" opacity="0.6"
+        text-anchor="middle" letter-spacing="8">BARBEARIA BIEL — SECÇÃO HERO</text>
+
+  <!-- Frame indicator -->
+  <text x="960" y="480" font-family="Georgia,serif" font-size="96" fill="#F5F5F5" opacity="0.12"
+        text-anchor="middle" font-weight="bold">01</text>
+
+  <!-- Main placeholder text -->
+  <text x="960" y="520" font-family="Georgia,serif" font-size="18" fill="#C9A227" opacity="0.5"
+        text-anchor="middle">[ PLACEHOLDER — FRAME 01 DE 15 ]</text>
+
+  <!-- Progress bar -->
+  <rect x="360" y="580" width="1200" height="2" fill="#C9A227" opacity="0.1"/>
+  <rect x="360" y="580" width="0" height="2" fill="#C9A227" opacity="0.5"/>
+
+  <!-- Progress label -->
+  <text x="960" y="620" font-family="Arial,sans-serif" font-size="11" fill="#F5F5F5" opacity="0.3"
+        text-anchor="middle">0% DA SEQUÊNCIA</text>
+
+  <!-- Instruction -->
+  <text x="960" y="700" font-family="Arial,sans-serif" font-size="12" fill="#F5F5F5" opacity="0.25"
+        text-anchor="middle">Substituir executando: npm run extract-frames</text>
+  <text x="960" y="722" font-family="Arial,sans-serif" font-size="12" fill="#F5F5F5" opacity="0.25"
+        text-anchor="middle">Colocar source.mp4 em public/assets/videos/hero/</text>
+</svg>

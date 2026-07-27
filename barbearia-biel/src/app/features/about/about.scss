@@ -1,0 +1,181 @@
+// ─── Pin wrapper ──────────────────────────────────────────────────────────────
+.about-pin-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+// ─── Sticky inner ─────────────────────────────────────────────────────────────
+.about-sticky {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--color-black-soft);
+}
+
+// ─── Canvas ──────────────────────────────────────────────────────────────────
+.about-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+// ─── Overlay ──────────────────────────────────────────────────────────────────
+.about-canvas-overlay {
+  position: absolute;
+  inset: 0;
+  // Heavier on the right where text lives (desktop) / full coverage on mobile
+  background: linear-gradient(
+    to right,
+    rgba(10, 10, 10, 0.88) 0%,
+    rgba(10, 10, 10, 0.70) 50%,
+    rgba(10, 10, 10, 0.45) 100%
+  );
+  pointer-events: none;
+
+  @media (max-width: 767px) {
+    background: rgba(10, 10, 10, 0.78);
+  }
+}
+
+// ─── Loading ──────────────────────────────────────────────────────────────────
+.about-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--color-black-soft);
+  z-index: 10;
+}
+
+.loading-bar {
+  width: min(280px, 60vw);
+  height: 2px;
+  background: rgba(201, 162, 39, 0.15);
+}
+
+.loading-fill {
+  height: 100%;
+  background: var(--color-gold);
+  transition: width 0.2s ease;
+}
+
+.loading-text {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: var(--color-gold);
+  opacity: 0.7;
+}
+
+// ─── Text overlay ─────────────────────────────────────────────────────────────
+.about-text-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem var(--section-pad-x-mobile) 4rem;
+  max-width: 640px;
+  z-index: 2;
+
+  @media (min-width: 768px)  { padding: 5rem var(--section-pad-x-tablet); }
+  @media (min-width: 1024px) { padding: 5rem var(--section-pad-x-desktop); max-width: 700px; }
+}
+
+// ─── Scrub text base ─────────────────────────────────────────────────────────
+.scrub-text {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity   0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ─── Title ────────────────────────────────────────────────────────────────────
+.about-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-white);
+  margin: 0.75rem 0 0;
+}
+
+// ─── Gold line ────────────────────────────────────────────────────────────────
+.gold-line {
+  width: 3rem;
+  height: 2px;
+  background: var(--color-gold);
+  margin: 1.25rem 0;
+}
+
+// ─── Body text ────────────────────────────────────────────────────────────────
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.about-body-text {
+  font-size: clamp(0.9rem, 1.6vw, 1rem);
+  color: var(--color-white-muted);
+  line-height: 1.75;
+  max-width: 580px;
+}
+
+.about-body-secondary {
+  font-size: 0.875rem;
+  color: var(--color-white-muted);
+  opacity: 0.75;
+  line-height: 1.65;
+}
+
+// ─── Stats ────────────────────────────────────────────────────────────────────
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  width: fit-content;
+
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--color-gold);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-white-muted);
+  opacity: 0.7;
+}

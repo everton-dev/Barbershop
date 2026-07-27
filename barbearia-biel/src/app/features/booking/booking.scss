@@ -1,0 +1,127 @@
+.booking {
+  background: var(--color-black-soft);
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+}
+
+// ─── Info column ───────────────────────────────────────────────────────────────
+.booking-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.booking-disclaimer {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(201, 162, 39, 0.06);
+  border: 1px solid rgba(201, 162, 39, 0.2);
+  margin-top: 1.5rem;
+
+  .disclaimer-icon {
+    font-size: 1rem;
+    color: var(--color-gold);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  p {
+    font-size: 0.8rem;
+    color: var(--color-white-muted);
+    line-height: 1.6;
+  }
+
+  strong { color: var(--color-gold); }
+}
+
+.whatsapp-btn {
+  margin-top: 1.75rem;
+  align-self: flex-start;
+}
+
+// ─── Form ─────────────────────────────────────────────────────────────────────
+.booking-form-wrap {
+  background: var(--color-black-card);
+  border: var(--border-gold);
+  padding: 2.5rem 2rem;
+
+  @media (min-width: 768px) {
+    padding: 3rem 2.5rem;
+  }
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.full-width { width: 100%; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  @media (max-width: 480px) { grid-template-columns: 1fr; }
+
+  mat-form-field { width: 100%; }
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 0.75rem;
+  min-height: 52px;
+  font-size: 0.9rem;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// ─── Success ──────────────────────────────────────────────────────────────────
+.form-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 3rem 1rem;
+}
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-gold-dim);
+  border: 2px solid var(--color-gold);
+  color: var(--color-gold);
+  font-size: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-success h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-white);
+}
+
+.form-success p {
+  font-size: 0.9rem;
+  color: var(--color-white-muted);
+  max-width: 340px;
+}

@@ -1,0 +1,54 @@
+<header class="header" [class.scrolled]="scrolled">
+  <div class="header-inner">
+    <a class="logo" (click)="scrollTo('#hero')" tabindex="0" role="button" [attr.aria-label]="business.name + ' - início'">
+      <span class="logo-text">{{ business.name }}</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="nav-desktop" aria-label="Navegação principal">
+      <a
+        *ngFor="let link of navLinks"
+        class="nav-link"
+        (click)="scrollTo(link.anchor)"
+        tabindex="0"
+        role="button"
+      >{{ link.label }}</a>
+    </nav>
+
+    <a class="btn-gold nav-cta" (click)="scrollTo('#booking')" tabindex="0" role="button">
+      Agendar
+    </a>
+
+    <!-- Hamburger -->
+    <button
+      class="hamburger"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Abrir menu de navegação"
+      aria-controls="mobile-menu"
+    >
+      <span class="bar" [class.open]="menuOpen()"></span>
+      <span class="bar" [class.open]="menuOpen()"></span>
+      <span class="bar" [class.open]="menuOpen()"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <nav
+    id="mobile-menu"
+    class="nav-mobile"
+    [class.open]="menuOpen()"
+    aria-label="Menu de navegação mobile"
+  >
+    <a
+      *ngFor="let link of navLinks"
+      class="nav-mobile-link"
+      (click)="scrollTo(link.anchor)"
+      tabindex="0"
+      role="button"
+    >{{ link.label }}</a>
+    <a class="btn-gold nav-mobile-cta" (click)="scrollTo('#booking')" tabindex="0" role="button">
+      Agendar Horário
+    </a>
+  </nav>
+</header>

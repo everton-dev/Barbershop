@@ -1,0 +1,106 @@
+<section id="location" class="location section-container" aria-labelledby="location-title">
+  <div class="location-header">
+    <span class="section-label reveal">Onde Estamos</span>
+    <h2 id="location-title" class="section-title reveal reveal-delay-1">Localização & Horários</h2>
+    <div class="gold-line reveal reveal-delay-1"></div>
+  </div>
+
+  <div class="location-grid">
+    <!-- Map -->
+    <div class="location-map reveal">
+      <!-- [SUBSTITUIR PELO EMBED DO GOOGLE MAPS REAL — obter em: maps.google.com > Partilhar > Incorporar mapa] -->
+      <div class="map-placeholder" aria-label="Mapa da localização da barbearia — a configurar">
+        <div class="map-placeholder-inner">
+          <span class="map-icon" aria-hidden="true">📍</span>
+          <p class="map-placeholder-text">
+            [MAPA DO GOOGLE MAPS A INCORPORAR]<br>
+            <small>Substituir pelo embed real: Maps > Partilhar > Incorporar um mapa</small>
+          </p>
+        </div>
+      </div>
+
+      <!--
+        Quando o embed real estiver disponível, substituir o div acima pelo iframe:
+        <iframe
+          src="[GOOGLE_MAPS_EMBED_SRC]"
+          width="100%"
+          height="400"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localização da Barbearia Biel em Ovar"
+        ></iframe>
+      -->
+    </div>
+
+    <!-- Info column -->
+    <div class="location-info">
+      <!-- Address -->
+      <div class="info-block reveal reveal-delay-1">
+        <div class="info-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="info-label">Morada</h3>
+          <p class="info-value">{{ business.addressFull }}</p>
+          <a
+            class="info-link"
+            [href]="business.mapLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir Google Maps para obter indicações"
+          >Como chegar →</a>
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div class="info-block reveal reveal-delay-2">
+        <div class="info-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="info-label">Telefone</h3>
+          <a class="info-value info-link" [href]="'tel:' + business.phone" aria-label="Ligar para a barbearia">{{ business.phone }}</a>
+        </div>
+      </div>
+
+      <!-- Hours -->
+      <div class="info-block reveal reveal-delay-3">
+        <div class="info-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="info-label">Horário de Funcionamento</h3>
+          <table class="hours-table" aria-label="Horário de funcionamento">
+            <tbody>
+              <tr *ngFor="let row of hoursRows">
+                <td class="hours-day">{{ row.days }}</td>
+                <td class="hours-time">{{ row.hours }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <a
+        class="btn-gold location-cta reveal reveal-delay-4"
+        [href]="business.mapLink"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Abrir Google Maps"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        Como Chegar
+      </a>
+    </div>
+  </div>
+</section>

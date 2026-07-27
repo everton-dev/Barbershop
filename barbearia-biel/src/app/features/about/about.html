@@ -1,0 +1,76 @@
+<!-- Pin wrapper: occupies scrubLength × 100vh of scrollable space -->
+<div #aboutPinWrapper class="about-pin-wrapper" id="about" aria-label="Sobre a Barbearia Biel">
+
+  <!-- Sticky container -->
+  <div #aboutStickyInner class="about-sticky">
+
+    <!-- Canvas: sequence of about frames drawn here -->
+    <canvas #aboutCanvas class="about-canvas" aria-hidden="true"></canvas>
+
+    <!-- Dark overlay for text legibility -->
+    <div class="about-canvas-overlay" aria-hidden="true"></div>
+
+    <!-- Loading state -->
+    @if (loading()) {
+      <div class="about-loading" role="status" aria-live="polite" aria-label="A carregar sequência de imagens">
+        <div class="loading-bar">
+          <div class="loading-fill" [style.width.%]="loadProgress()"></div>
+        </div>
+        <span class="loading-text">{{ loadProgress() }}%</span>
+      </div>
+    }
+
+    <!-- Text overlay -->
+    <div class="about-text-overlay" aria-labelledby="about-title">
+
+      <!-- 1. Label -->
+      <span
+        class="section-label scrub-text"
+        [class.visible]="showLabel()"
+      >A Nossa História</span>
+
+      <!-- 2. Title -->
+      <h2
+        id="about-title"
+        class="about-title scrub-text"
+        [class.visible]="showTitle()"
+      >
+        Tradição &amp; Modernidade<br>em Ovar
+      </h2>
+
+      <div
+        class="gold-line scrub-text"
+        [class.visible]="showTitle()"
+        aria-hidden="true"
+      ></div>
+
+      <!-- 3. Body text -->
+      <div class="about-body scrub-text" [class.visible]="showBody()">
+        <p class="about-body-text">
+          <!-- [SUBSTITUIR PELO TEXTO REAL DA HISTÓRIA DA BARBEARIA] -->
+          A Barbearia Biel nasceu da paixão pelos cortes clássicos e pela arte de trabalhar
+          com o cabelo e a barba masculinos. Em Ovar, o nosso espaço combina a tradição dos
+          salões históricos com a estética e as técnicas mais modernas da barbearia contemporânea.
+        </p>
+        <p class="about-body-secondary">
+          <!-- [SUBSTITUIR PELO TEXTO REAL — proposta de valor, diferenciais] -->
+          Cada cliente é tratado de forma única, com atenção aos detalhes que fazem a diferença.
+        </p>
+      </div>
+
+      <!-- 4. Stats -->
+      <div class="about-stats scrub-text" [class.visible]="showStats()" aria-label="Estatísticas da barbearia">
+        @for (stat of stats; track stat.label; let i = $index) {
+          <div
+            class="stat-item"
+            [style.transition-delay]="(i * 0.1) + 's'"
+          >
+            <span class="stat-value">{{ stat.value }}</span>
+            <span class="stat-label">{{ stat.label }}</span>
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+</div>

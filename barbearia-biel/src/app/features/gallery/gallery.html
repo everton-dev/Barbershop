@@ -1,0 +1,34 @@
+<section id="gallery" class="gallery section-container" aria-labelledby="gallery-title">
+  <div class="gallery-header">
+    <span class="section-label reveal">Portfólio</span>
+    <h2 id="gallery-title" class="section-title reveal reveal-delay-1">A Nossa Galeria</h2>
+    <div class="gold-line reveal reveal-delay-1"></div>
+    <p class="section-subtitle reveal reveal-delay-2">
+      Cada corte conta uma história. Veja o nosso trabalho.
+    </p>
+  </div>
+
+  <!-- Gallery placeholder note -->
+  <p class="gallery-placeholder-note reveal" aria-live="polite">
+    [SUBSTITUIR PELOS PLACEHOLDERS ABAIXO PELAS FOTOS REAIS DA BARBEARIA — mínimo 6 imagens de alta qualidade em formato WebP]
+  </p>
+
+  <div class="gallery-grid" aria-label="Galeria de fotos da barbearia">
+    <div
+      class="gallery-item reveal"
+      [class]="item.size"
+      *ngFor="let item of items; let i = index"
+      [attr.aria-label]="item.alt"
+    >
+      <div class="gallery-img-placeholder">
+        <div class="gallery-placeholder-inner">
+          <span class="gallery-icon" aria-hidden="true">📷</span>
+          <span class="gallery-img-label">{{ item.alt }}</span>
+        </div>
+      </div>
+      <div class="gallery-overlay" aria-hidden="true">
+        <div class="gallery-overlay-line"></div>
+      </div>
+    </div>
+  </div>
+</section>

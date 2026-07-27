@@ -1,0 +1,41 @@
+<section id="services" class="services section-container" aria-labelledby="services-title">
+  <div class="services-header">
+    <span class="section-label reveal">O Que Fazemos</span>
+    <h2 id="services-title" class="section-title reveal reveal-delay-1">Serviços & Preços</h2>
+    <div class="gold-line reveal reveal-delay-1"></div>
+    <p class="section-subtitle reveal reveal-delay-2">
+      Cada serviço executado com precisão, dedicação e os melhores produtos do mercado.
+      <br><small style="font-size: 0.8rem; color: var(--color-gold); opacity: 0.7;">[Preços a confirmar pelo proprietário]</small>
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <div
+      class="service-card reveal"
+      [class.highlight]="service.highlight"
+      *ngFor="let service of services; let i = index"
+      [class]="'service-card reveal reveal-delay-' + (i % 4 + 1)"
+    >
+      <div class="service-icon" aria-hidden="true">{{ service.icon }}</div>
+      <div class="service-body">
+        <h3 class="service-name">{{ service.name }}</h3>
+        <p class="service-desc">{{ service.description }}</p>
+      </div>
+      <div class="service-footer">
+        <span class="service-price">{{ service.price }}</span>
+        <button
+          class="service-btn"
+          (click)="scrollToBooking()"
+          [attr.aria-label]="'Agendar ' + service.name"
+        >Agendar</button>
+      </div>
+      <div *ngIf="service.highlight" class="highlight-badge" aria-label="Mais popular">Popular</div>
+    </div>
+  </div>
+
+  <div class="services-cta reveal">
+    <button class="btn-gold" (click)="scrollToBooking()">
+      Agendar o Meu Horário
+    </button>
+  </div>
+</section>

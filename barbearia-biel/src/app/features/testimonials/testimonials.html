@@ -1,0 +1,65 @@
+<section id="testimonials" class="testimonials section-container" aria-labelledby="testimonials-title">
+  <div class="testimonials-header">
+    <span class="section-label reveal">Clientes</span>
+    <h2 id="testimonials-title" class="section-title reveal reveal-delay-1">O Que Dizem de Nós</h2>
+    <div class="gold-line reveal reveal-delay-1"></div>
+    <p class="section-subtitle reveal reveal-delay-2">
+      A opinião dos nossos clientes é o nosso maior orgulho.
+    </p>
+    <p class="testimonials-placeholder-note reveal reveal-delay-2">
+      [NOTA: Os depoimentos abaixo são exemplos/placeholders — substituir por depoimentos reais de clientes verificados antes de publicar]
+    </p>
+  </div>
+
+  <!-- Carousel -->
+  <div class="carousel reveal" role="region" aria-label="Depoimentos de clientes" aria-live="polite">
+    <div class="carousel-track" [style.transform]="'translateX(-' + activeIndex * 100 + '%)'">
+      <div
+        class="testimonial-card"
+        *ngFor="let t of testimonials; let i = index"
+        [attr.aria-hidden]="i !== activeIndex"
+        role="article"
+        [attr.aria-label]="'Depoimento de ' + t.name"
+      >
+        <div class="stars" aria-label="{{ t.stars }} estrelas de 5">
+          <span *ngFor="let s of starsArray(t.stars)" class="star" aria-hidden="true">★</span>
+        </div>
+        <p class="testimonial-text">{{ t.text }}</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true">
+            <!-- [FOTO DO CLIENTE — substituir por foto real ou remover] -->
+            <span>{{ t.name.charAt(1) }}</span>
+          </div>
+          <span class="author-name">{{ t.name }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="carousel-controls" aria-label="Controles do carrossel">
+    <button class="carousel-btn" (click)="prev()" aria-label="Depoimento anterior">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+
+    <div class="carousel-dots" role="tablist" aria-label="Navegar para depoimento">
+      <button
+        class="dot"
+        *ngFor="let t of testimonials; let i = index"
+        [class.active]="i === activeIndex"
+        (click)="goTo(i)"
+        role="tab"
+        [attr.aria-selected]="i === activeIndex"
+        [attr.aria-label]="'Depoimento ' + (i + 1)"
+      ></button>
+    </div>
+
+    <button class="carousel-btn" (click)="next()" aria-label="Próximo depoimento">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+  </div>
+</section>
